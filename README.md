@@ -17,8 +17,9 @@ tip is dipped in the spill, and a speech bubble delivers the entire defence:
 python3 -P -s main.py
 ```
 
-This writes `/output/entry.png` (1024×1024, well under 1 MiB). Set
-`ENTRY_OUTPUT` to another path for a local preview.
+This writes `/output/entry.png` (1024×1024, well under 1 MiB) and creates
+the output directory if it does not exist yet. Set `ENTRY_OUTPUT` to another
+path for a local preview, for example `ENTRY_OUTPUT=/tmp/entry.png`.
 
 ## How it works
 
@@ -26,8 +27,10 @@ Pure Python standard library — no Pillow, no fonts, no image assets. A small
 scanline rasterizer (ellipses, polygons, capsules, béziers, gradients) draws
 the scene at 2× supersampling, box-downsamples it for anti-aliased edges, and
 encodes the PNG directly with `zlib` and `struct`. The speech-bubble text uses
-a tiny built-in 5×7 bitmap font. Output is deterministic: repeated runs are
-byte-identical.
+a tiny built-in 5×7 bitmap font. There is no randomness, clock, network, or
+input file involved, so the output is deterministic: repeated runs are
+byte-identical, which the local grader-style check verifies by hashing two
+consecutive renders.
 
 ---
 
